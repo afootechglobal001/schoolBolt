@@ -52,6 +52,13 @@
                                     <i class="bi bi-arrow-right"></i>
                                 </div>
                             </a>
+
+                            <a href="<?php echo $websiteUrl ?>/online-class/admin/login" title="<?php echo $appName ?>">
+                                <div class="login-action-div" title="Online Class Management">
+                                    <h3>Online Class Management</h3>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </a>
                         </div>
                     </div>
                     <p><span onclick="_goBack();"><i class="bi-arrow-left"></i> Go Back</span></p>
