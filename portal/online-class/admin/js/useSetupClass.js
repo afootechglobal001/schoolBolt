@@ -361,51 +361,47 @@ function _initFetchVideoTopicsData(response) {
     const content = data.length > 0 ? data.map((tutorial, index) => {
 
         return `
-            <div class="topics-wrapper">
-                <div class="topics-container">
+            <div class="topics-container">
+                <div class="image-div">
+                    <img src="${tutorialPixPath}${tutorial.tutorialPicture}?t=${Date.now()}" 
+                        alt="${tutorial.tutorialTitle}" />
+                </div>
 
-                    <div class="image-div">
-                        <img src="${tutorialPixPath}${tutorial.tutorialPicture}?t=${Date.now()}" 
-                            alt="${tutorial.tutorialTitle}" />
+                <div class="content-div">
+                    <div class="top-content">
+                        <h4>${tutorial.tutorialTitle}</h4>
+                        ${tutorial.tutorialDescription || ''}
                     </div>
 
-                    <div class="content-div">
-                        <div class="top-content">
-                            <h4>${tutorial.tutorialTitle}</h4>
-                            ${tutorial.tutorialDescription || ''}
+                    <div class="bottom-content">
+                        <div class="left-div">
+                            <div>
+                                Status:
+                                <span class="status-div ${tutorial?.statusData?.statusName}">
+                                    ${tutorial?.statusData?.statusName}
+                                </span>
+                            </div>
+
+                            <div>
+                                Duration:
+                                <span class="duration">
+                                    <strong>${tutorial.tutorialDuration}</strong>
+                                </span>
+                            </div>
                         </div>
 
-                        <div class="bottom-content">
-                            <div class="left-div">
-                                <div>
-                                    Status:
-                                    <span class="status-div ${tutorial?.statusData?.statusName}">
-                                        ${tutorial?.statusData?.statusName}
-                                    </span>
-                                </div>
+                        <div class="btn-div">
+                            <button class="btn edit" title="EDIT VIDEO"
+                                onclick="sessionStorage.removeItem('useEachTutorialSession'); _fetchEachTutorial('${tutorial.tutorialId}')">
+                                <i class="bi-pencil-square"></i> EDIT
+                            </button>
 
-                                <div>
-                                    Duration:
-                                    <span class="duration">
-                                        <strong>${tutorial.tutorialDuration}</strong>
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="btn-div">
-                                <button class="btn edit" title="EDIT VIDEO"
-                                    onclick="sessionStorage.removeItem('useEachTutorialSession'); _fetchEachTutorial('${tutorial.tutorialId}')">
-                                    <i class="bi-pencil-square"></i> EDIT
-                                </button>
-
-                                <button class="btn" title=" MANAGE CBT"
-                                    onclick="">
-                                    <span class="count">${tutorial.cbtCount || 0}</span> MANAGE CBT
-                                </button>
-                            </div>
+                            <button class="btn" title=" MANAGE CBT"
+                                onclick="">
+                                <span class="count">${tutorial.cbtCount || 0}</span> MANAGE CBT
+                            </button>
                         </div>
                     </div>
-
                 </div>
             </div>
         `;

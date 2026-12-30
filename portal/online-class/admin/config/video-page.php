@@ -1,5 +1,6 @@
 <?php if ($page == 'videoPage') { ?>
-    <div class="page-title-div" data-aos="fade-in" data-aos-duration="1500">
+    <div class="page-title-div flex-col-page-title" data-aos="fade-in" data-aos-duration="1500">
+        <div class="back-div" onclick="_getActivePage({page:'setupClassPage', divid:'setupClassPage'});"><i class="bi bi-chevron-left"></i> <span title="Click to return to Subject"> Back to Computer Studies </span></div>
         <div class="title-div">
             <div>
                 <div class="icon-div">
@@ -8,7 +9,6 @@
             </div>
 
             <div class="text-div">
-                <div class="back-div"><i class="bi bi-arrow-left-circle"></i> <span title="Click to return to Subject" onclick="_getActivePage({page:'setupClassPage', divid:'setupClassPage'});"> Back to Computer Studies </span></div>
                 <h3>Manage Topics</h3>
                 <p>
                     Manage online class topics by uploading lesson videos,
@@ -33,20 +33,18 @@
             </div>
 
             <div class="inner-table-content">
-                 <div class="alert alert-success top-alert-div animated fadeIn">
+                <div class="alert alert-success top-alert-div animated fadeIn">
                     <span><i class="bi bi-play-circle"></i> <span id="departmentName">JUNIOR</span>
                         -- <span id="examAbbreviation">JS 1</span> -- <span id="examAbbreviation">COMPUTER STUDIES</span> -- <span id="examAbbreviation">WEEK 1</span></span>
                 </div>
 
-                <div class="toggle-wrapper">
-                    <div class="topics-wrapper" id="fetchTopicsVideoContent">
-                        <script>
-                            _fetchVideoTopicsData();
-                        </script>
+                <div class="topics-wrapper" id="fetchTopicsVideoContent">
+                    <script>
+                        _fetchVideoTopicsData();
+                    </script>
 
-                        <div class="content-loading-div">
-                            <img src="<?php echo $websiteUrl ?>/all-images/images/spinner.gif" alt="Loading" />
-                        </div>
+                    <div class="content-loading-div">
+                        <img src="<?php echo $websiteUrl ?>/all-images/images/spinner.gif" alt="Loading" />
                     </div>
                 </div>
             </div>
